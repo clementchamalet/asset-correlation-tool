@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Local market data and generated outputs
+data/
+correlation_output_*.png
+*.xlsx

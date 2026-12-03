@@ -49,8 +49,14 @@ def load_single_asset(file_path):
         
         # Load data with appropriate parameters
         if has_header:
-            # File has header
-            df = pd.read_csv(file_path, sep=separator)
+            # File has header. MetaTrader exports write one more field per row
+            # than the header names (the spread). Left alone, pandas would use
+            # the timestamp as the index and shift every column by one, so
+            # 'Close' would silently hold the volume: name the extra fields.
+            header_fields = [h.strip() for h in header.split(separator)]
+            n_fields = len(first_data_line.split(separator))
+            names = header_fields + [f'Extra{i}' for i in range(1, n_fields - len(header_fields) + 1)]
+            df = pd.read_csv(file_path, sep=separator, header=0, names=names, index_col=False)
         else:
             # No header, provide column names
             df = pd.read_csv(file_path, sep=separator, 

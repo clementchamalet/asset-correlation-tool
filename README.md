@@ -47,6 +47,8 @@ Time,Open,High,Low,Close,Volume
 2025-08-13 18:00:00,147.390,147.511,147.388,147.433,2751
 ```
 
+Tab-separated MetaTrader exports are also supported, including those that write one more field per row (the spread) than the header names.
+
 ## Correlation Methodologies
 
 1. **Pearson Correlation**
@@ -92,6 +94,12 @@ The interactive program provides:
 - Time series analyses: rolling, time-varying heatmaps.
 - Structural analyses: dendrogram, network graph, distribution.
 - Comprehensive outputs: dashboard, Excel export.
+
+Example on daily closes of five major forex pairs, January 2020 to October 2025:
+
+![Pearson correlation matrix of EURUSD, GBPUSD, USDCAD, USDCHF and USDJPY](docs/images/correlation_matrix.png)
+
+![60-day rolling correlation between EURUSD and GBPUSD](docs/images/rolling_eurusd_gbpusd.png)
 
 ## Statistical Measures
 
